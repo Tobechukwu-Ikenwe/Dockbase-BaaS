@@ -1,0 +1,22 @@
+# Dockbase self-hosted REST server. Copy this file and choose a private data path.
+bind_address = "127.0.0.1"
+port = 8787
+database_path = "./data/dockbase.sqlite"
+file_storage_path = "./data/files"
+max_request_bytes = 65536
+max_file_bytes = 1048576
+auth_attempts_per_minute = 10
+# First admin is created with --bootstrap-admin. Set true to allow public signup.
+allow_registration = false
+# Optional comma-separated collection names that allow anonymous reads.
+# Writes still require an account and only affect that account's records.
+# public_read_collections = "announcements,public_catalog"
+
+# Browser frontends may set one exact origin. Omit to disable CORS.
+# cors_allowed_origin = "http://localhost:3000"
+
+# To expose the server beyond loopback, configure both paths and terminate HTTPS
+# in Dockbase. Non-loopback binds without TLS are rejected.
+# bind_address = "0.0.0.0"
+# tls_certificate = "./certs/server.crt"
+# tls_private_key = "./certs/server.key"

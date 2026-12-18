@@ -1,0 +1,13 @@
+build/
+CMakeFiles/
+.venv/
+__pycache__/
+*.pyc
+
+data/
+hyperdb-text2sql/
+config/hyperdb.toml
+config/dockbase.toml
+# Legacy engine artifacts retained only in this local workspace.
+native/tokenizer/
+docs/LEARNING/

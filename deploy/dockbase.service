@@ -1,0 +1,23 @@
+[Unit]
+Description=Dockbase self-hosted backend
+After=network-online.target
+Wants=network-online.target
+
+[Service]
+Type=simple
+User=dockbase
+Group=dockbase
+WorkingDirectory=/var/lib/dockbase
+EnvironmentFile=-/etc/dockbase/dockbase.env
+ExecStart=/usr/local/bin/dockbase-server --config /etc/dockbase/dockbase.toml
+Restart=on-failure
+RestartSec=3
+UMask=0077
+NoNewPrivileges=true
+PrivateTmp=true
+ProtectHome=true
+ProtectSystem=strict
+ReadWritePaths=/var/lib/dockbase
+
+[Install]
+WantedBy=multi-user.target
